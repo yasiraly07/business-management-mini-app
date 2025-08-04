@@ -1,0 +1,414 @@
+{
+  "products": [
+    {
+      "id": 1722500000001,
+      "name": "Samsung Galaxy S23",
+      "price": 275000,
+      "quantity": 15
+    },
+    {
+      "id": 1722500000002,
+      "name": "iPhone 15 Pro",
+      "price": 350000,
+      "quantity": 10
+    },
+    {
+      "id": 1722500000003,
+      "name": "Screen Protector",
+      "price": 1500,
+      "quantity": 45
+    },
+    {
+      "id": 1722500000004,
+      "name": "Fast Charger (45W)",
+      "price": 4500,
+      "quantity": 25
+    },
+    {
+      "id": 1722500000011,
+      "name": "Google Pixel 8",
+      "price": 290000,
+      "quantity": 12
+    },
+    {
+      "id": 1722500000012,
+      "name": "OnePlus 12",
+      "price": 260000,
+      "quantity": 18
+    },
+    {
+      "id": 1722500000013,
+      "name": "Wireless Earbuds",
+      "price": 12000,
+      "quantity": 30
+    },
+    {
+      "id": 1722500000014,
+      "name": "Power Bank (20000mAh)",
+      "price": 8000,
+      "quantity": 20
+    },
+    {
+      "id": 1722500000015,
+      "name": "Phone Case",
+      "price": 2500,
+      "quantity": 50
+    },
+    {
+      "id": 1722500000016,
+      "name": "Smart Watch",
+      "price": 18000,
+      "quantity": 14
+    },
+    {
+      "id": 1722500000017,
+      "name": "Bluetooth Speaker",
+      "price": 10000,
+      "quantity": 10
+    },
+    {
+      "id": 1722500000018,
+      "name": "USB-C Cable",
+      "price": 1200,
+      "quantity": 60
+    },
+    {
+      "id": 1722500000019,
+      "name": "Car Charger",
+      "price": 3000,
+      "quantity": 35
+    },
+    {
+      "id": 1722500000020,
+      "name": "Tablet Stand",
+      "price": 2200,
+      "quantity": 28
+    },
+    {
+      "id": 1722500000021,
+      "name": "iPad Pro 12.9\"",
+      "price": 410000,
+      "quantity": 5
+    },
+    {
+      "id": 1722500000022,
+      "name": "Nokia G21",
+      "price": 42000,
+      "quantity": 22
+    },
+    {
+      "id": 1722500000023,
+      "name": "Android TV Box",
+      "price": 15000,
+      "quantity": 12
+    },
+    {
+      "id": 1722500000024,
+      "name": "Laptop Cooling Pad",
+      "price": 3500,
+      "quantity": 18
+    },
+    {
+      "id": 1722500000025,
+      "name": "iPhone Cable (Lightning)",
+      "price": 2000,
+      "quantity": 55
+    },
+    {
+      "id": 1722500000026,
+      "name": "Phone Tripod",
+      "price": 4500,
+      "quantity": 9
+    }
+  ],
+  "customers": [
+    {
+      "id": 1722500000005,
+      "name": "Arslan Ahmed",
+      "contact": "0300-1234567"
+    },
+    {
+      "id": 1722500000006,
+      "name": "Bilal Khan",
+      "contact": "0333-9876543"
+    },
+    {
+      "id": 1722500000007,
+      "name": "Fatima Ali",
+      "contact": "0321-7654321"
+    },
+    {
+      "id": 1722500000027,
+      "name": "Ayesha Malik",
+      "contact": "0311-2345678"
+    },
+    {
+      "id": 1722500000028,
+      "name": "Zain Raza",
+      "contact": "0345-9988776"
+    },
+    {
+      "id": 1722500000029,
+      "name": "Saad Jamil",
+      "contact": "0301-7788990"
+    },
+    {
+      "id": 1722500000030,
+      "name": "Hira Noor",
+      "contact": "0355-6611223"
+    },
+    {
+      "id": 1722500000031,
+      "name": "Ali Hassan",
+      "contact": "0304-4433221"
+    },
+    {
+      "id": 1722500000032,
+      "name": "Maria Khan",
+      "contact": "0315-1239876"
+    },
+    {
+      "id": 1722500000033,
+      "name": "Umer Farooq",
+      "contact": "0346-5544332"
+    },
+    {
+      "id": 1722500000034,
+      "name": "Nida Zahid",
+      "contact": "0366-1010101"
+    },
+    {
+      "id": 1722500000035,
+      "name": "Rizwan Shah",
+      "contact": "0302-3456789"
+    },
+    {
+      "id": 1722500000036,
+      "name": "Sara Qureshi",
+      "contact": "0320-5678912"
+    },
+    {
+      "id": 1722500000037,
+      "name": "Imran Abbas",
+      "contact": "0309-1112223"
+    },
+    {
+      "id": 1722500000038,
+      "name": "Mehwish Tariq",
+      "contact": "0312-1414141"
+    },
+    {
+      "id": 1722500000039,
+      "name": "Ahmed Siddiqui",
+      "contact": "0332-1212121"
+    }
+  ],
+  "expenses": [
+    {
+      "id": 1722500000008,
+      "date": "2025-07-31",
+      "amount": 15000,
+      "category": "Shop Rent"
+    },
+    {
+      "id": 1722500000009,
+      "date": "2025-08-01",
+      "amount": 2500,
+      "category": "Utilities"
+    },
+    {
+      "id": 1722500000040,
+      "date": "2025-07-25",
+      "amount": 3000,
+      "category": "Internet"
+    },
+    {
+      "id": 1722500000041,
+      "date": "2025-07-20",
+      "amount": 7000,
+      "category": "Salaries"
+    },
+    {
+      "id": 1722500000042,
+      "date": "2025-07-28",
+      "amount": 1000,
+      "category": "Stationery"
+    },
+    {
+      "id": 1722500000043,
+      "date": "2025-07-29",
+      "amount": 1200,
+      "category": "Snacks"
+    },
+    {
+      "id": 1722500000044,
+      "date": "2025-07-30",
+      "amount": 500,
+      "category": "Miscellaneous"
+    },
+    {
+      "id": 1722500000045,
+      "date": "2025-08-01",
+      "amount": 4500,
+      "category": "Transport"
+    },
+    {
+      "id": 1722500000046,
+      "date": "2025-08-02",
+      "amount": 9000,
+      "category": "Inventory Purchase"
+    },
+    {
+      "id": 1722500000047,
+      "date": "2025-07-26",
+      "amount": 1800,
+      "category": "Cleaning Supplies"
+    },
+    {
+      "id": 1722500000048,
+      "date": "2025-07-23",
+      "amount": 3500,
+      "category": "Security"
+    },
+    {
+      "id": 1722500000049,
+      "date": "2025-07-27",
+      "amount": 2700,
+      "category": "Maintenance"
+    }
+  ],
+  "invoices": [
+    {
+      "id": 1722500000010,
+      "customer": {
+        "id": 1722500000005,
+        "name": "Arslan Ahmed",
+        "contact": "0300-1234567"
+      },
+      "products": [
+        {
+          "id": 1722500000002,
+          "name": "iPhone 15 Pro",
+          "price": 350000,
+          "quantity": 1
+        },
+        {
+          "id": 1722500000003,
+          "name": "Screen Protector",
+          "price": 1500,
+          "quantity": 1
+        }
+      ],
+      "total": 351500,
+      "date": "2025-08-01"
+    },
+    {
+      "id": 1722500000050,
+      "customer": {
+        "id": 1722500000027,
+        "name": "Ayesha Malik",
+        "contact": "0311-2345678"
+      },
+      "products": [
+        {
+          "id": 1722500000011,
+          "name": "Google Pixel 8",
+          "price": 290000,
+          "quantity": 1
+        }
+      ],
+      "total": 290000,
+      "date": "2025-08-02"
+    },
+    {
+      "id": 1722500000051,
+      "customer": {
+        "id": 1722500000032,
+        "name": "Maria Khan",
+        "contact": "0315-1239876"
+      },
+      "products": [
+        {
+          "id": 1722500000001,
+          "name": "Samsung Galaxy S23",
+          "price": 275000,
+          "quantity": 2
+        },
+        {
+          "id": 1722500000018,
+          "name": "USB-C Cable",
+          "price": 1200,
+          "quantity": 3
+        }
+      ],
+      "total": 278600,
+      "date": "2025-08-02"
+    },
+    {
+      "id": 1722500000052,
+      "customer": {
+        "id": 1722500000029,
+        "name": "Saad Jamil",
+        "contact": "0301-7788990"
+      },
+      "products": [
+        {
+          "id": 1722500000022,
+          "name": "Nokia G21",
+          "price": 42000,
+          "quantity": 1
+        },
+        {
+          "id": 1722500000025,
+          "name": "iPhone Cable (Lightning)",
+          "price": 2000,
+          "quantity": 2
+        }
+      ],
+      "total": 46000,
+      "date": "2025-08-01"
+    },
+    {
+      "id": 1722500000053,
+      "customer": {
+        "id": 1722500000036,
+        "name": "Sara Qureshi",
+        "contact": "0320-5678912"
+      },
+      "products": [
+        {
+          "id": 1722500000026,
+          "name": "Phone Tripod",
+          "price": 4500,
+          "quantity": 1
+        }
+      ],
+      "total": 4500,
+      "date": "2025-08-01"
+    },
+    {
+      "id": 1722500000054,
+      "customer": {
+        "id": 1722500000033,
+        "name": "Umer Farooq",
+        "contact": "0346-5544332"
+      },
+      "products": [
+        {
+          "id": 1722500000016,
+          "name": "Smart Watch",
+          "price": 18000,
+          "quantity": 1
+        },
+        {
+          "id": 1722500000023,
+          "name": "Android TV Box",
+          "price": 15000,
+          "quantity": 1
+        }
+      ],
+      "total": 33000,
+      "date": "2025-08-01"
+    }
+  ]
+}

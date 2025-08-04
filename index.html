@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ali Mobile Invoice & Billing</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <div id="app-container">
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h3>Ali Mobile</h3>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="#" data-view="dashboard"><img src="images/dashboard.svg" alt=""> Dashboard</a></li>
+        <li><a href="#" data-view="inventory"><img src="images/inventory.svg" alt=""> Inventory</a></li>
+        <li><a href="#" data-view="customers"><img src="images/customers.svg" alt=""> Customers</a></li>
+        <li><a href="#" data-view="invoices"><img src="images/invoices.svg" alt=""> Invoices</a></li>
+        <li><a href="#" data-view="expenses"><img src="images/expenses.svg" alt=""> Expenses</a></li>
+        <li><a href="#" data-view="reports"><img src="images/reports.svg" alt=""> Reports</a></li>
+        <li><a href="#" data-view="backup"><img src="images/backup.svg" alt=""> Backup & Restore</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content" class="main-content">
+      <header class="main-header">
+        <button id="menu-toggle" class="menu-btn">&#9776;</button>
+        <h1>Dashboard</h1>
+      </header>
+
+      <div id="views-container">
+        <section id="dashboard" class="view active">
+          <div class="stats-grid">
+            <div class="stat-card"><h4>Total Sales</h4><p id="total-sales">PKR 0</p></div>
+            <div class="stat-card"><h4>Inventory Items</h4><p id="inventory-count">0</p></div>
+            <div class="stat-card"><h4>Customers</h4><p id="customer-count">0</p></div>
+            <div class="stat-card"><h4>Profit/Loss</h4><p id="profit-loss">PKR 0</p></div>
+          </div>
+          <div class="chart-container card">
+            <canvas id="sales-chart"></canvas>
+          </div>
+        </section>
+
+        <section id="inventory" class="view">
+          <div class="section-header">
+            <h2>Manage Inventory</h2>
+            <button id="add-product-btn" class="add-btn"><img src="images/plus.svg" alt=""> Add Product</button>
+          </div>
+          <div class="search-container">
+            <input type="text" id="product-search" placeholder="Search for products...">
+          </div>
+          <div class="table-container">
+            <table id="product-table">
+              <thead><tr><th>Name</th><th>Price</th><th>Quantity</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="customers" class="view">
+          <div class="section-header">
+            <h2>Manage Customers</h2>
+            <button id="add-customer-btn" class="add-btn"><img src="images/plus.svg" alt=""> Add Customer</button>
+          </div>
+          <div class="search-container">
+            <input type="text" id="customer-search" placeholder="Search for customers...">
+          </div>
+          <div class="table-container">
+            <table id="customer-table">
+              <thead><tr><th>Name</th><th>Contact</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="invoices" class="view">
+          <div class="section-header">
+            <h2>Create Invoice</h2>
+          </div>
+          <div class="form-container card">
+            <form id="invoice-form">
+              <div class="form-group">
+                <label for="invoice-customer-select">Customer:</label>
+                <select id="invoice-customer-select" required></select>
+              </div>
+              <div class="form-group">
+                <label for="invoice-product-select">Add Product:</label>
+                <div class="product-adder">
+                  <select id="invoice-product-select"></select>
+                  <input type="number" id="invoice-item-quantity" placeholder="Qty" value="1" min="1">
+                  <button type="button" id="add-to-invoice-btn" class="add-btn">Add</button>
+                </div>
+              </div>
+
+              <h4>Invoice Items</h4>
+              <ul id="invoice-items-list"></ul>
+
+              <div class="form-group">
+                <label for="invoice-due-date">Due Date:</label>
+                <input type="date" id="invoice-due-date" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="invoice-status-select">Payment Status:</label>
+                <select id="invoice-status-select">
+                    <option value="unpaid" selected>Unpaid</option>
+                    <option value="paid">Paid</option>
+                </select>
+              </div>
+
+              <button type="submit" class="add-btn">Generate Invoice</button>
+            </form>
+          </div>
+          <div id="invoice-preview" class="card" style="display:none; margin-top: 2rem;"></div>
+
+          <div class="section-header" style="margin-top: 2rem;">
+            <h2>Manage Invoices</h2>
+          </div>
+           <div class="table-container">
+            <table id="invoice-table">
+              <thead><tr><th>ID</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="expenses" class="view">
+          <div class="section-header">
+            <h2>Track Expenses</h2>
+            <button id="add-expense-btn" class="add-btn"><img src="images/plus.svg" alt=""> Add Expense</button>
+          </div>
+           <div class="search-container">
+            <input type="text" id="expense-search" placeholder="Search by category...">
+          </div>
+          <div class="table-container">
+            <table id="expense-table">
+              <thead><tr><th>Date</th><th>Amount</th><th>Category</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="reports" class="view">
+          <h2>Reports</h2>
+          <div class="report-buttons">
+            <button onclick="exportToCSV('sales')">Export Sales Report</button>
+            <button onclick="exportToCSV('inventory')">Export Inventory Report</button>
+            <button onclick="exportToCSV('expenses')">Export Expenses Report</button>
+          </div>
+        </section>
+
+        <section id="backup" class="view">
+          <h2>Backup & Restore</h2>
+          <div class="backup-buttons">
+            <button onclick="exportAllData()">Export All Data</button>
+            <input type="file" id="import-file" accept=".json" />
+            <button onclick="importAllData()">Import Backup</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="product-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2>Add Product</h2>
+      <form id="product-form">
+        <input type="text" id="product-name" placeholder="Product Name" required>
+        <input type="number" id="product-price" placeholder="Price" required min="0">
+        <input type="number" id="product-quantity" placeholder="Quantity" required min="0">
+        <button type="submit">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="customer-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2>Add Customer</h2>
+      <form id="customer-form">
+        <input type="text" id="customer-name" placeholder="Customer Name" required>
+        <input type="text" id="customer-contact" placeholder="Contact Info" required>
+        <button type="submit">Save Customer</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="expense-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2>Add Expense</h2>
+      <form id="expense-form-modal">
+        <input type="date" id="expense-date" required>
+        <input type="number" id="expense-amount" placeholder="Amount" required min="0">
+        <input type="text" id="expense-category" placeholder="Category" required>
+        <button type="submit">Save Expense</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="printable-invoice" style="position: absolute; left: -9999px; width: 210mm; height: 297mm; background: white; padding: 20mm; box-sizing: border-box;">
+    <div id="printable-invoice-content"></div>
+  </div>
+
+  <script src="/scripts/db.js"></script>
+  <script src="/scripts/chart-util.js"></script>
+  <script src="/scripts/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').then(registration => {
+          console.log('ServiceWorker registration successful with scope: ', registration.scope);
+        }, err => {
+          console.log('ServiceWorker registration failed: ', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
